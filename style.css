@@ -149,3 +149,34 @@
     background: #66755c;
     transform: translateY(-2px);
   }
+  .contact-form {
+    max-width: 560px;
+  }
+  .contact-form label {
+    display: block;
+    margin-bottom: 16px;
+    font-weight: bold;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    margin-top: 6px;
+    padding:10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font: inherit;
+  }
+  .submit-btn {
+    padding: 14px 40px;
+    background: #7a8b6f;
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .submit-btn:hover {
+    background: #66755c;
+    transform: translateY(-2px);  
+  }
