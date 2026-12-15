@@ -180,3 +180,23 @@
     background: #66755c;
     transform: translateY(-2px);  
   }
+  .faq-item {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .faq-item summary {
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .faq-item p {
+    margin: 12px 0 0 ;
+    line-height: 1.7;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+   }
