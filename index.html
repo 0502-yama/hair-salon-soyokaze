@@ -9,7 +9,8 @@
   <body>
     <header class="site-header">
       <div class="logo">Hair Salon そよかぜ</div>
-      <nav>
+      <button class="menu-btn" id="menuBtn" aria-label="メニューを開く">&#9776;</button>
+      <nav class="site-nav" id="siteNav">
         <a href="#menu">メニュー</a>
         <a href="#news">お知らせ</a>
         <a href="#access">アクセス</a>
@@ -128,4 +129,11 @@
     <footer class="site-footer">
       <p>© 2026 Hair Salon そよかぜ</p>
     </footer> 
-  </body>
+    <script>
+      const menuBtn = document.getElementById('menuBtn');
+      const siteNav = document.getElementById('siteNav');
+      menuBtn.addEventListener('click', function () {
+        siteNav.classList.toggle('open');
+      });
+    </script>
+      

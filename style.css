@@ -200,3 +200,32 @@
     top: 0;
     z-index: 10;
    }
+.menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 24px;
+    color: #fff;
+    cursor: pointer;
+   }
+   @media (max-width: 640px) {
+    .menu-btn {
+      display: block;
+    }
+    .site-nav {
+      display: none;
+    }
+    .site-nav.open {
+      display:block;
+      position: absolute;
+      top: 100%;
+      left: 0px;
+      right: 0px;
+      background: #7a8b6f ;
+      padding: 10px 20px;
+    }
+    .site-nav.open a {
+      display: block;
+      padding: 10px 0;
+    }
+   
