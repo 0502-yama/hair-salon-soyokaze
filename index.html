@@ -134,6 +134,11 @@
       const siteNav = document.getElementById('siteNav');
       menuBtn.addEventListener('click', function () {
         siteNav.classList.toggle('open');
+        if(siteNav.classList.contains('open')) {
+          menuBtn.innerHTML = '&times;';
+        } else {
+          menuBtn.innerHTML = '&#9776;';
+        } 
       });
     </script>
       
