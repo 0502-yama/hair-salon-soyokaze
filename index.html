@@ -17,7 +17,7 @@
       </nav>
     </header>
     <section class="hero">
-      <img src="hero.jpg" alt="サロンの店内"> 
+      <img id="heroImg" src="hero.jpg" alt="サロンの店内"> 
       <div class="hero-text">
         <h1>髪が変わると、気分も軽くなる</h1>
         <p>駅から徒歩3分 / 9:00 - 19:00</p>
@@ -160,9 +160,23 @@
         if(window.scrollY > 300){
           toTop.classList.add(`show`);
         }
+        else {
+          toTop.classList.remove(`show`);
+        }
       });
       toTop.addEventListener(`click`,function(){
         window.scrollTo({ top: 0,behavior: `smooth`});
       });
+      const heroImg = document.getElementById(`heroImg`);
+      const heroPhotos = [`hero.jpg`, `style1.jpg`,`style2.jpg`,`style3.jpg`];
+      let heroIndex = 0 ;
+      setInterval(function(){
+        heroImg.classList.add(`fading`);
+        setTimeout(function(){
+          heroIndex = (heroIndex + 1) % heroPhotos.length;
+          heroImg.src = heroPhotos[heroIndex];
+          heroImg.classList.remove(`fading`);
+        }, 800);
+      }, 4000);
     </script>
       

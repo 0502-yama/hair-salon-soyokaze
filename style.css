@@ -258,4 +258,9 @@
       opacity: 1;
       pointer-events: auto;
     }
-  
+    #heroImg {
+      transition: opacity 0.8s;
+    }
+    #heroImg.fading {
+      opacity: 0;
+    }
