@@ -228,4 +228,14 @@
       display: block;
       padding: 10px 0;
     }
-   
+  }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s, transform 0.8s
+    }
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  
