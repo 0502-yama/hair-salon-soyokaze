@@ -238,4 +238,24 @@
       opacity: 1;
       transform: translateY(0);
     }
+    .to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 50%;
+      background: #7a8b6f;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
   

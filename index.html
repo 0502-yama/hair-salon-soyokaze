@@ -129,6 +129,7 @@
     <footer class="site-footer">
       <p>© 2026 Hair Salon そよかぜ</p>
     </footer> 
+    <button id="toTop" class="to-top" aria-label="トップへ戻る">&uarr;</button>
     <script>
       const menuBtn = document.getElementById('menuBtn');
       const siteNav = document.getElementById('siteNav');
@@ -154,6 +155,14 @@
       fadeEls.forEach(function(el) {
         observer.observe(el);
       });
-
+      const toTop = document.getElementById('toTop');
+      window.addEventListener(`scroll`,function (){
+        if(window.scrollY > 300){
+          toTop.classList.add(`show`);
+        }
+      });
+      toTop.addEventListener(`click`,function(){
+        window.scrollTo({ top: 0,behavior: `smooth`});
+      });
     </script>
       
