@@ -22,6 +22,9 @@
         <h1>髪が変わると、気分も軽くなる</h1>
         <p>駅から徒歩3分 / 9:00 - 19:00</p>
       </div>
+      <button id = "prevBtn" class="slider-btn prev" aria-label="前の写真">&lt;</button>
+      <button id="nextBtn" class="slider-btn next" aria-label="次の写真">&gt;</button>
+      <div class="dots" id="dots"></div>
     </section>
     <section id="menu">
       <h2>おすすめメニュー</h2>
@@ -169,14 +172,47 @@
       });
       const heroImg = document.getElementById(`heroImg`);
       const heroPhotos = [`hero.jpg`, `style1.jpg`,`style2.jpg`,`style3.jpg`];
-      let heroIndex = 0 ;
-      setInterval(function(){
+      let heroIndex = 0;
+      const dots = document.getElementById(`dots`);
+      heroPhotos.forEach(function(photo, i){
+        const dot = document.createElement(`button`);
+        dot.className =`dot`;
+        if(i === 0){
+          dot.classList.add(`active`);
+        }
+        dot.addEventListener(`click`,function(){
+          showPhoto(i);
+        });
+        dots.appendChild(dot);
+      });
+      function updateDots(){
+        const allDots = dots.querySelectorAll(`.dot`);
+        allDots.forEach(function(dot,i){
+          if(i === heroIndex){
+            dot.classList.add(`active`);
+          }
+          else{
+            dot.classList.remove(`active`);
+          }
+        });
+      }
+      function showPhoto(index) {
+        heroIndex =(index + heroPhotos.length) % heroPhotos.length;
         heroImg.classList.add(`fading`);
         setTimeout(function(){
-          heroIndex = (heroIndex + 1) % heroPhotos.length;
           heroImg.src = heroPhotos[heroIndex];
           heroImg.classList.remove(`fading`);
-        }, 800);
-      }, 4000);
+          updateDots();
+        },800);
+      }
+      document.getElementById(`prevBtn`).addEventListener(`click`, function(){
+        showPhoto(heroIndex - 1);
+      });
+      document.getElementById(`nextBtn`).addEventListener(`click`,function(){
+        showPhoto(heroIndex + 1);
+      });
+      setInterval(function(){
+        showPhoto(heroIndex + 1);      
+      },4000);
     </script>
       
