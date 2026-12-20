@@ -132,6 +132,9 @@
     <footer class="site-footer">
       <p>© 2026 Hair Salon そよかぜ</p>
     </footer> 
+    <div class="lightbox" id="lightbox">
+      <img id="lightboxImg" src="" alt="大きく表示した写真">
+    </div>
     <button id="toTop" class="to-top" aria-label="トップへ戻る">&uarr;</button>
     <script>
       const menuBtn = document.getElementById('menuBtn');
@@ -214,5 +217,17 @@
       setInterval(function(){
         showPhoto(heroIndex + 1);      
       },4000);
+      const lightbox = document.getElementById(`lightbox`);
+      const lightboxImg = document.getElementById(`lightboxImg`);
+      const galleryImgs = document.querySelectorAll(`.gallery img`);
+      galleryImgs.forEach(function(img){
+        img.addEventListener(`click` , function(){
+          lightboxImg.src = img.src;
+          lightbox.classList.add(`open`);
+        });
+      });
+      lightbox.addEventListener(`click` , function(){
+        lightbox.classList.remove(`open`);
+      });
     </script>
       
